@@ -67,7 +67,7 @@ function App() {
   const mintImageInputRef = useRef<HTMLInputElement | null>(null);
   const [listTokenId, setListTokenId] = useState("");
   const [listTokenPrice, setListTokenPrice] = useState("");
-  const [listedImages, setListedImages] = useState<string[]>([]);
+
 
   // Turn ipfs://… into a browser-friendly URL.
 // You can swap the gateway host if you like.
@@ -192,8 +192,6 @@ const fetchJsonSafe = async <T = any>(url: string, signal?: AbortSignal): Promis
       const visible = entries.filter((e): e is ListingEntry => Boolean(e));
       setListings(visible);
 
-      // Build image array once (avoid repeated setState in a loop)
-      setListedImages(visible.map(e => e.imageURL).filter(Boolean));
     } catch (error) {
       console.error(error);
       setStatusMessage("Unable to load listings. Check the contract address and network.");
